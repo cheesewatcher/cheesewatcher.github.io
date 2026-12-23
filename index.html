@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d13">
+  <title>6IXDREAD | Roblox Game Tester</title>
+  <meta name="description" content="6IXDREAD's Roblox game testing portfolio.">
+  <style>
+    :root{--bg:#0b0d13;--panel:#111521;--panel2:#151b2a;--line:#252c3d;--text:#eef1fa;--muted:#929bb0;--blue:#7187ff;--violet:#a16bff;--green:#62d6a4}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#20234a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0c}
+    .brand{font-weight:850;letter-spacing:2px;font-size:19px}.brand span{color:var(--blue)}nav{display:flex;gap:28px;color:var(--muted);font-size:13px}nav a:hover{color:white}
+    .hero{padding:105px 0 78px;display:grid;grid-template-columns:1.35fr .65fr;gap:50px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b9c3ff;border:1px solid #7187ff40;background:#7187ff12;padding:6px 12px;border-radius:30px;font-size:12px;letter-spacing:.5px}
+    .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(48px,7vw,78px);line-height:1.02;letter-spacing:-4px;margin:22px 0 18px}h1 span{background:linear-gradient(100deg,#8ca0ff,#b47bff);background-clip:text;color:transparent}
+    .lead{max-width:570px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+    .btn{padding:11px 17px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-weight:650;background:#ffffff08}.btn.primary{border:0;background:linear-gradient(100deg,#6279f6,#8a61e9);box-shadow:0 8px 30px #6b70f52a}.btn:hover{transform:translateY(-2px);transition:.2s}
+    .profile{background:linear-gradient(145deg,#171d2d,#10141e);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 24px 70px #0005}
+    .avatar{width:55px;height:55px;border-radius:15px;background:linear-gradient(135deg,#657cf5,#a06bff);display:grid;place-items:center;font-size:22px;font-weight:800}
+    .profile h3{margin:17px 0 2px}.handle{color:var(--muted);font-size:13px}.profileline{height:1px;background:var(--line);margin:20px 0}.meta{display:flex;justify-content:space-between;margin:9px 0;color:var(--muted);font-size:13px}.meta strong{color:var(--text);font-weight:600}
+    section{padding:55px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.kicker{color:#91a0ff;font-size:11px;font-weight:750;letter-spacing:1.8px;text-transform:uppercase}.sectionhead h2{font-size:30px;letter-spacing:-1px;margin:5px 0 0}.sub{color:var(--muted);font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 30px}.stat{padding:18px 20px;border:1px solid var(--line);background:#ffffff04;border-radius:12px}.stat b{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+    .games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.2s}.game:hover{transform:translateY(-4px);border-color:#6577c966}
+    .thumb{height:155px;background:linear-gradient(135deg,#202a48,#25203d);display:grid;place-items:center;color:#aab5d3;font-size:12px;position:relative}.thumb img{width:100%;height:100%;object-fit:cover}.status{position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:20px;background:#101722e8;border:1px solid #ffffff24;font-size:10px;font-weight:700}.status.testing{color:#9baaff}.status.completed{color:var(--green)}
+    .gamebody{padding:16px}.game h3{margin:0 0 8px;font-size:16px}.details{font-size:12px;color:var(--muted);display:grid;gap:5px}.details strong{color:#dce1f0;font-weight:600}.gamefoot{display:flex;align-items:center;justify-content:space-between;margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.gamefoot a{color:#aab8ff}
+    .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.group{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.group b{display:block;font-size:13px}.group span{color:var(--muted);font-size:11px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:30px}.aboutbox{padding:25px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.aboutbox p{color:var(--muted);margin:8px 0 0}.contactrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.contactrow:last-child{border:0}.contactrow span{color:var(--muted)}
+    footer{border-top:1px solid #ffffff10;padding:25px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:75px 0 50px;gap:30px}.profile{max-width:480px}.games{grid-template-columns:repeat(2,1fr)}.groups{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){nav{gap:13px;font-size:11px}.wrap{width:min(100% - 28px,1120px)}h1{letter-spacing:-2.5px}.games,.stats,.about{grid-template-columns:1fr}.sectionhead{align-items:start;gap:8px;flex-direction:column}footer{gap:10px;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#">6IX<span>DREAD</span></a>
+  <nav><a href="#games">Games</a><a href="#groups">Groups</a><a href="#about">About</a></nav>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><i class="dot"></i> ROBLOX GAME TESTER</div>
+      <h1>Testing games.<br><span>Finding what breaks.</span></h1>
+      <p class="lead">I test Roblox experiences, identify bugs, and share clear feedback to help developers improve their games.</p>
+      <div class="actions"><a class="btn primary" href="#games">View tested games</a><a class="btn" href="https://www.roblox.com/users/profile?username=coolaruh2" target="_blank" rel="noreferrer">Roblox profile ↗</a></div>
+    </div>
+    <aside class="profile">
+      <div class="avatar">6D</div><h3>6IXDREAD</h3><div class="handle">@coolaruh2 · Roblox Tester</div>
+      <div class="profileline"></div>
+      <div class="meta"><span>Games listed</span><strong>05</strong></div>
+      <div class="meta"><span>Currently testing</span><strong>04</strong></div>
+      <div class="meta"><span>Completed</span><strong>01</strong></div>
+    </aside>
+  </div>
+  <section class="wrap" id="games">
+    <div class="sectionhead"><div><div class="kicker">Portfolio</div><h2>Games I've tested</h2></div><div class="sub">Live player counts when available</div></div>
+    <div class="games" id="gameGrid">
+      <article class="game"><div class="thumb">Loading game thumbnail…</div><div class="gamebody"><h3>Slap DUELS</h3><div class="details">Group: <strong>Bye Bye Games</strong><br>Players: <strong>Loading…</strong></div></div></article>
+    </div>
+  </section>
+  <section class="wrap" id="groups">
+    <div class="sectionhead"><div><div class="kicker">Affiliations</div><h2>Groups</h2></div><div class="sub">Communities connected to these projects</div></div>
+    <div class="groups">
+      <a class="group" href="https://www.roblox.com/communities/1053386149/Bye-Bye-Games#!/about" target="_blank" rel="noreferrer"><b>Bye Bye Games</b><span>Roblox group ↗</span></a>
+      <a class="group" href="https://www.roblox.com/communities/148691510/SO-MUCH-SPEED#!/about" target="_blank" rel="noreferrer"><b>SO MUCH SPEED</b><span>Roblox group ↗</span></a>
+      <a class="group" href="https://www.roblox.com/communities/34869880/Splitting-Point-PVB#!/about" target="_blank" rel="noreferrer"><b>Splitting Point - PVB</b><span>Roblox group ↗</span></a>
+      <a class="group" href="https://www.roblox.com/communities/126178198/Splitting-Point-Block-Games#!/about" target="_blank" rel="noreferrer"><b>Splitting Point | Block Games</b><span>Roblox group ↗</span></a>
+    </div>
+  </section>
+  <section class="wrap" id="about">
+    <div class="sectionhead"><div><div class="kicker">About & contact</div><h2>Let's make better games.</h2></div></div>
+    <div class="about">
+      <div class="aboutbox"><h3>About me</h3><p>I'm a Roblox game tester focused on spotting issues, checking gameplay, and giving developers useful feedback. This portfolio lists projects I've worked on and their current testing status.</p></div>
+      <div class="aboutbox"><h3>Contact</h3><div class="contactrow"><span>Roblox</span><a href="https://www.roblox.com/users/profile?username=coolaruh2" target="_blank" rel="noreferrer">coolaruh2 ↗</a></div><div class="contactrow"><span>Discord</span><strong>6ixdread</strong></div></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 6IXDREAD</span><span>Roblox game testing portfolio</span></footer>
+<script>
+const games = [
+ {name:"Slap DUELS",id:139766023909499,group:"Bye Bye Games",status:"Testing",url:"https://www.roblox.com/games/139766023909499/Slap-DUELS"},
+ {name:"+1 Speed Lucky Block Escape",id:83870251770725,group:"SO MUCH SPEED",status:"Completed",url:"https://www.roblox.com/games/83870251770725/1-Speed-Lucky-Block-Escape"},
+ {name:"Plants & Brainrots",id:127742093697776,group:"Splitting Point - PVB",status:"Testing",url:"https://www.roblox.com/games/127742093697776/Plants-Brainrots"},
+ {name:"Horror One Block",id:83267598392288,group:"Splitting Point | Block Games",status:"Testing",url:"https://www.roblox.com/games/83267598392288/Horror-One-Block"},
+ {name:"Block Wars",id:132768098780837,group:"Splitting Point | Block Games",status:"Testing",url:"https://www.roblox.com/games/132768098780837/Block-Wars"}
+];
+const grid=document.getElementById("gameGrid");
+grid.innerHTML=games.map((g,i)=>`<article class="game"><div class="thumb" id="thumb-${i}">Roblox experience</div><div class="gamebody"><h3>${g.name}</h3><div class="details">Group: <strong>${g.group}</strong><br>Creator: <strong id="creator-${i}">Unavailable</strong><br>Live players: <strong id="players-${i}">Unavailable</strong></div><div class="gamefoot"><span class="status ${g.status.toLowerCase()}">${g.status}</span><a href="${g.url}" target="_blank" rel="noreferrer">Open on Roblox ↗</a></div></div></article>`).join("");
+async function loadGames(){
+ try{
+  const ids=games.map(g=>g.id).join(",");
+  const r=await fetch(`https://games.roblox.com/v1/games/multiget-place-details?placeIds=${ids}`);
+  if(!r.ok) throw new Error("Roblox details unavailable");
+  const data=await r.json();
+  data.forEach((d)=>{
+   const i=games.findIndex(g=>g.id===d.placeId);
+   if(i<0)return;
+   const c=d.builder||d.builderName||d.creatorName;
+   if(c)document.getElementById(`creator-${i}`).textContent=c;
+  });
+ }catch(e){}
+ try{
+  const ids=games.map(g=>g.id).join(",");
+  const r=await fetch(`https://thumbnails.roblox.com/v1/places/gameicons?placeIds=${ids}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false`);
+  if(!r.ok)throw new Error();
+  const data=await r.json();
+  data.data.forEach(item=>{
+   const i=games.findIndex(g=>g.id===item.targetId);
+   if(i>=0&&item.imageUrl)document.getElementById(`thumb-${i}`).innerHTML=`<img src="${item.imageUrl}" alt="${games[i].name} thumbnail">`;
+  });
+ }catch(e){}
+ try{
+  const details=await fetch(`https://games.roblox.com/v1/games/multiget-place-details?placeIds=${games.map(g=>g.id).join(",")}`);
+  const places=await details.json();
+  const universeIds=places.map(p=>p.universeId).filter(Boolean);
+  if(universeIds.length){
+   const r=await fetch(`https://games.roblox.com/v1/games?universeIds=${universeIds.join(",")}`);
+   const data=await r.json();
+   data.data.forEach(game=>{
+    const i=places.findIndex(p=>p.universeId===game.id);
+    if(i>=0)document.getElementById(`players-${i}`).textContent=Number.isFinite(game.playing)?game.playing.toLocaleString():"Unavailable";
+   });
+  }
+ }catch(e){}
+}
+loadGames();setInterval(loadGames,60000);
+</script>
+</body></html>
